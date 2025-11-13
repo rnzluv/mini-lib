@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+
+/* Variables ng colors */
+:root {
+    --milky-blue-bg: #eef7ff;      
+    --milky-blue-accent: #cfe2ff;  
+    --royal-blue: #003366;         
+    --royal-blue-dark: #001a33;    
+    --text-dark: #1a202c;          
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    margin: 0;
+    /* We need this to make sure the background covers the whole screen */
+    min-height: 100vh;
+    position: relative;
+    /* A fallback color just in case the image loads slow */
+    background-color: var(--royal-blue); 
+}
+
+/* layer */
+body::before {
+    content: "";
+    position: fixed; /* Stays put when you scroll! */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Sends it to the back */
+
+    /* Your Image */
+    background-image: url('bg.jpg');
+    background-size: cover;
+    background-position: center;
+
+    /* Blur + Opacity */
+    filter: blur(0.50px);  /* Adjust this number to make it more/less dreamy */
+    opacity: 90;       /* Makes it see-through so it blends with the blue */
+}
+
+/* Add a blue tint on top of the image */
+body::after {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1;
+    background: rgba(238, 247, 255, 0.85); 
+}
+
+.app-container {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* nav bar design */
+.navbar {
+    background: var(--royal-blue);
+    box-shadow: 0 10px 25px rgba(0, 51, 102, 0.3);
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 25px; 
+    margin-top: 20px; 
+    margin-left: 20px;
+    margin-right: 20px;
+}
+
+.navbar a {
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.navbar a:hover {
+    color: white;
+    text-shadow: 0 0 15px rgba(255,255,255, 0.6);
+    transform: translateY(-2px);
+}
+
+.navbar button {
+    background: white;
+    color: var(--royal-blue);
+    border: none;
+    padding: 10px 24px;
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border-radius: 50px; 
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55); 
+}
+
+.navbar button:hover {
+    background: var(--milky-blue-accent);
+    transform: scale(1.05); 
+    box-shadow: 0 6px 20px rgba(0, 51, 102, 0.4);
+}
